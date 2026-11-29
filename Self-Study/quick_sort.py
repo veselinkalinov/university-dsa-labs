@@ -1,19 +1,31 @@
-def quick_sort(arr: list) -> list:
-    def _partition(low: int, high: int) -> int:
-        pivot = arr[high]
-        i = low - 1
-        for j in range(low, high):
-            if arr[j] <= pivot:
-                i += 1
-                arr[i], arr[j] = arr[j], arr[i]
-        arr[i + 1], arr[high] = arr[high], arr[i + 1]
-        return i + 1
+def quick_sort(arr: list, left: int, right: int):
+    if left >= right:
+        return
 
-    def _quick_sort(low: int, high: int) -> None:
-        if low < high:
-            pi = _partition(low, high)
-            _quick_sort(low, pi - 1)
-            _quick_sort(pi + 1, high)
+    pivot = arr[(left + right) // 2]
 
-    _quick_sort(0, len(arr) - 1)
-    return arr
+    i = left
+    j = right
+
+    while i <= j:
+        while arr[i] < pivot:
+            i += 1
+
+        while arr[j] > pivot:
+            j -= 1
+
+        if i <= j:
+            arr[i], arr[j] = arr[j], arr[i]
+            i += 1
+            j -= 1
+
+    quick_sort(arr, left, j)
+    quick_sort(arr, i, right)
+
+
+if __name__ == "__main__":
+    arr = [4, 9, 2, 7, 6, 1, 8, 3]
+
+    quick_sort(arr, 0, len(arr) - 1)
+
+    print(arr)
