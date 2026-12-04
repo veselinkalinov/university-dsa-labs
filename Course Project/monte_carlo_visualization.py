@@ -32,10 +32,12 @@ ax1.set_aspect("equal")
 arc_x = [math.cos(i * math.pi / 200) for i in range(101)]
 arc_y = [math.sin(i * math.pi / 200) for i in range(101)]
 ax1.plot(arc_x, arc_y, color="black", linewidth=1.5)
-inside_plot, = ax1.plot([], [], "o", color="tab:blue", markersize=3,
-                        label="В четвърт кръга")
-outside_plot, = ax1.plot([], [], "o", color="tab:red", markersize=3,
-                         label="Извън кръга")
+(inside_plot,) = ax1.plot(
+    [], [], "o", color="tab:blue", markersize=3, label="В четвърт кръга"
+)
+(outside_plot,) = ax1.plot(
+    [], [], "o", color="tab:red", markersize=3, label="Извън кръга"
+)
 ax1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=2)
 title = ax1.set_title("")
 
@@ -43,7 +45,7 @@ title = ax1.set_title("")
 ax2.set_xlim(0, TOTAL_POINTS)
 ax2.set_ylim(2.6, 3.7)
 ax2.axhline(math.pi, color="green", linestyle="--", label="π = 3.14159")
-estimate_line, = ax2.plot([], [], color="tab:blue", label="Оценка")
+(estimate_line,) = ax2.plot([], [], color="tab:blue", label="Оценка")
 ax2.set_xlabel("Брой точки")
 ax2.set_ylabel("Оценка за π")
 ax2.legend(loc="upper right")
@@ -77,8 +79,14 @@ def update(frame):
 
 plt.tight_layout()
 
-animation = FuncAnimation(fig, update, frames=TOTAL_POINTS // POINTS_PER_FRAME,
-                          init_func=init, interval=100, repeat=False)
+animation = FuncAnimation(
+    fig,
+    update,
+    frames=TOTAL_POINTS // POINTS_PER_FRAME,
+    init_func=init,
+    interval=100,
+    repeat=False,
+)
 
 if SAVE:
     animation.save("monte_carlo.gif", writer=PillowWriter(fps=10))
