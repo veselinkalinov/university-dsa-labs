@@ -13,8 +13,8 @@ if SAVE:
     matplotlib.use("Agg")
     random.seed(42)
 
-import matplotlib.pyplot as plt
-from matplotlib.animation import FuncAnimation, PillowWriter
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.animation import FuncAnimation, PillowWriter  # noqa: E402
 
 TOTAL_POINTS = 3000
 POINTS_PER_FRAME = 30
