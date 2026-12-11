@@ -1,7 +1,10 @@
+from heapify import heapify
+
+
 def build_heap(arr: list) -> None:
     n = len(arr)
     for i in range(n // 2 - 1, -1, -1):
-        build_heap(arr, n, i)
+        heapify(arr, n, i)
 
 
 arr = [4, 10, 3, 5, 1, 8, 2]
